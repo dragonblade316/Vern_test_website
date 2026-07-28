@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Robots on FIRST Team 5461 — The Victorian Engineered Robotic Nation</title>
+    <link>https://example.org/robots/</link>
+    <description>Recent content in Robots on FIRST Team 5461 — The Victorian Engineered Robotic Nation</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <copyright>© 2026 V.E.R.N.</copyright>
+    <atom:link href="https://example.org/robots/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Atlas 2024</title>
+      <link>https://example.org/robots/atlas-2024/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.org/robots/atlas-2024/</guid>
+      <description>Our 2024 competition robot.</description>
+      
+    </item>
+    
+    <item>
+      <title>Atlas 2023</title>
+      <link>https://example.org/robots/atlas-2023/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.org/robots/atlas-2023/</guid>
+      <description>Our 2023 competition robot.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

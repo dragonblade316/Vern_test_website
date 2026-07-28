@@ -1,0 +1,37 @@
+/* Tan scheme — cream body + cyan accent, after openlabidaho.org/vern */
+:root {
+  --color-neutral: 255, 238, 204;
+  /* Cream-to-espresso neutral ramp (warm) */
+  --color-neutral-50: 255, 250, 240;
+  --color-neutral-100: 255, 244, 226;
+  --color-neutral-200: 252, 233, 205;
+  --color-neutral-300: 240, 217, 178;
+  --color-neutral-400: 204, 184, 144;
+  --color-neutral-500: 120, 113, 108;
+  --color-neutral-600: 87, 83, 78;
+  --color-neutral-700: 68, 64, 60;
+  --color-neutral-800: 41, 37, 36;
+  --color-neutral-900: 34, 34, 34;
+  /* Cyan accent — #47D3E5 from openlabidaho.org/vern */
+  --color-primary-50: 236, 252, 254;
+  --color-primary-100: 207, 246, 250;
+  --color-primary-200: 165, 240, 248;
+  --color-primary-300: 103, 228, 240;
+  --color-primary-400: 71, 211, 229;
+  --color-primary-500: 30, 189, 209;
+  --color-primary-600: 17, 154, 171;
+  --color-primary-700: 13, 123, 137;
+  --color-primary-800: 17, 98, 109;
+  --color-primary-900: 19, 78, 88;
+  /* Clay/terracotta secondary — pairs with the cream body */
+  --color-secondary-50: 251, 243, 240;
+  --color-secondary-100: 245, 228, 219;
+  --color-secondary-200: 233, 197, 180;
+  --color-secondary-300: 219, 161, 137;
+  --color-secondary-400: 205, 124, 93;
+  --color-secondary-500: 184, 98, 66;
+  --color-secondary-600: 165, 78, 48;
+  --color-secondary-700: 137, 62, 40;
+  --color-secondary-800: 109, 49, 32;
+  --color-secondary-900: 82, 37, 24;
+}

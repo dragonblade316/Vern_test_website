@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Events on FIRST Team 5461 — The Victorian Engineered Robotic Nation</title>
+    <link>https://example.org/events/</link>
+    <description>Recent content in Events on FIRST Team 5461 — The Victorian Engineered Robotic Nation</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en</language>
+    <copyright>© 2026 V.E.R.N.</copyright>
+    <atom:link href="https://example.org/events/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Soul Food Festival Demo</title>
+      <link>https://example.org/events/soul-food-festival-2026/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.org/events/soul-food-festival-2026/</guid>
+      <description>Come see our robots in action and try driving one yourself at the annual Soul Food Festival.</description>
+      
+    </item>
+    
+  </channel>
+</rss>

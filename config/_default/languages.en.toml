@@ -1,0 +1,19 @@
+disabled = false
+locale = "en"
+label = "English"
+weight = 1
+title = "FIRST Team 5461 — The Victorian Engineered Robotic Nation"
+
+[params]
+displayName = "EN"
+isoCode = "en"
+rtl = false
+dateFormat = "2 January 2006"
+
+  [params.author]
+  name = "V.E.R.N."
+  headline = "FIRST Team 5461 — The Victorian Engineered Robotic Nation"
+  links = [
+    { facebook = "https://www.facebook.com/ExplorerPost4" },
+    { instagram = "https://www.instagram.com/frc_5461_vern" }
+  ]

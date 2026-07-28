@@ -1,0 +1,78 @@
+{{/* Event row: image on the left, details + sign-up button on the right.
+    Expected page params:
+      image  : page resource filename, /assets or /static path, or http(s) URL (required)
+      eventDate : display date string (e.g. "March 15, 2026")
+      time   : optional time string (e.g. "10:00 AM – 2:00 PM")
+      location: optional location string
+      link   : external sign-up URL (required, opens in new tab) — falls back to externalUrl
+      alt    : image alt (defaults to title)
+*/}}
+{{ $page := .Page }}
+{{ $title := .Params.title | default .Title }}
+{{ $date := .Params.eventDate }}
+{{ $time := .Params.time }}
+{{ $location := .Params.location }}
+{{ $alt := .Params.alt | default $title }}
+{{ $link := .Params.link | default .Params.externalUrl }}
+
+{{ $imgURL := "" }}
+{{ with .Params.image }}
+  {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
+    {{ if site.Params.hotlinkFeatureImage }}
+      {{ $imgURL = . }}
+    {{ else }}
+      {{ with resources.GetRemote . }}{{ $imgURL = .RelPermalink }}{{ end }}
+    {{ end }}
+  {{ else }}
+    {{ $res := $page.Resources.Get . }}
+    {{ if not $res }}{{ $res = resources.Get . }}{{ end }}
+    {{ with $res }}
+      {{ if eq .MediaType.SubType "svg" }}
+        {{ $imgURL = .RelPermalink }}
+      {{ else }}
+        {{ $imgURL = (.Resize "800x").RelPermalink }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+<article class="not-prose flex flex-col overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600 md:flex-row">
+  {{ with $imgURL }}
+    <div class="md:w-2/5 shrink-0 overflow-hidden bg-neutral-100 dark:bg-neutral-700">
+      <img
+        src="{{ . }}"
+        alt="{{ $alt }}"
+        loading="lazy"
+        decoding="async"
+        class="h-56 w-full object-cover md:h-full" />
+    </div>
+  {{ end }}
+  <div class="flex flex-1 flex-col gap-2 p-6">
+    <h2 class="text-2xl font-bold text-neutral-800 dark:text-neutral">{{ $title | emojify }}</h2>
+    {{ if or $date $time $location }}
+      <div class="text-sm text-neutral-500 dark:text-neutral-400">
+        {{ with $date }}<span class="font-semibold text-primary-600 dark:text-primary-400">{{ . }}</span>{{ end }}
+        {{ with $time }}<span class="mx-1">&middot;</span><span>{{ . }}</span>{{ end }}
+        {{ with $location }}<br /><span>{{ . }}</span>{{ end }}
+      </div>
+    {{ end }}
+    {{ with .Params.summary }}
+      <p class="text-base text-neutral-700 dark:text-neutral-300">{{ . }}</p>
+    {{ end }}
+    {{ with .Content }}
+      <div class="prose dark:prose-invert mt-1 max-w-none text-base">{{ . }}</div>
+    {{ end }}
+    {{ with $link }}
+      <div class="mt-2">
+        <a
+          href="{{ . }}"
+          target="_blank"
+          rel="external"
+          class="inline-flex items-center rounded-md bg-primary-500 px-4 py-2 text-sm font-semibold text-white no-underline transition hover:bg-primary-600 dark:bg-primary-600 dark:hover:bg-primary-500">
+          {{ i18n "list.sign_up" | default "Sign Up" | emojify }}
+          <span class="rtl:hidden ms-1">&#8599;</span><span class="ltr:hidden ms-1">&#8598;</span>
+        </a>
+      </div>
+    {{ end }}
+  </div>
+</article>

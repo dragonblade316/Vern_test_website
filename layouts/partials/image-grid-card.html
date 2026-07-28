@@ -1,0 +1,57 @@
+{{/* Image grid card: image with caption below, whole card links out.
+    Expected page params:
+      image : page resource filename, /static path, or http(s) URL
+      title : caption text (defaults to page Title)
+      alt   : image alt (defaults to title)
+      link  : URL the card navigates to (defaults to externalUrl, then page permalink)
+*/}}
+{{ $page := .Page }}
+{{ $title := .Params.title | default .Title }}
+{{ $alt := .Params.alt | default $title }}
+{{ $link := .Params.link | default .Params.externalUrl | default .RelPermalink }}
+
+{{ $imgURL := "" }}
+{{ with .Params.image }}
+  {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
+    {{ if site.Params.hotlinkFeatureImage }}
+      {{ $imgURL = . }}
+    {{ else }}
+      {{ with resources.GetRemote . }}{{ $imgURL = .RelPermalink }}{{ end }}
+    {{ end }}
+  {{ else }}
+    {{ $res := $page.Resources.Get . }}
+    {{ if not $res }}{{ $res = resources.Get . }}{{ end }}
+    {{ with $res }}
+      {{ if eq .MediaType.SubType "svg" }}
+        {{ $imgURL = .RelPermalink }}
+      {{ else }}
+        {{ $imgURL = (.Resize "600x").RelPermalink }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+<a
+  href="{{ $link }}"
+  {{ if .Params.externalUrl }}target="_blank" rel="external"{{ end }}
+  class="group not-prose flex flex-col overflow-hidden rounded-lg border border-neutral-300 dark:border-neutral-600 no-underline transition hover:border-primary-400 dark:hover:border-primary-500 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500">
+  <div class="relative overflow-hidden bg-neutral-100 dark:bg-neutral-700" style="aspect-ratio: 1 / 1;">
+    {{ with $imgURL }}
+      <img
+        src="{{ . }}"
+        alt="{{ $alt }}"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+    {{ else }}
+      <div class="absolute inset-0 flex items-center justify-center text-neutral-400 dark:text-neutral-500">
+        {{ partial "icon.html" "image" }}
+      </div>
+    {{ end }}
+  </div>
+  <div class="flex flex-1 items-center justify-center px-3 py-2 text-center">
+    <span class="text-base font-semibold text-neutral-800 dark:text-neutral group-hover:text-primary-600 dark:group-hover:text-primary-400">
+      {{ $title | emojify }}
+    </span>
+  </div>
+</a>

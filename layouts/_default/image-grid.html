@@ -1,0 +1,36 @@
+{{ define "main" }}
+  {{ $orderByWeight := .Params.orderByWeight | default true }}
+  {{ $cardsPerPage := .Params.cardsPerPage | default 12 }}
+  {{ $colsClass := .Params.gridCols | default "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4" }}
+
+  <header>
+    {{ if .Params.showBreadcrumbs | default (site.Params.list.showBreadcrumbs | default false) }}
+      {{ partial "breadcrumbs.html" . }}
+    {{ end }}
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+      {{ .Title | emojify }}
+    </h1>
+  </header>
+
+  {{ with .Content }}
+    <section class="mt-4 prose dark:prose-invert max-w-full">
+      {{ . }}
+    </section>
+  {{ end }}
+
+  {{ if gt (len .Pages) 0 }}
+    {{ $pages := cond $orderByWeight (.Pages.ByWeight) (.Pages.ByDate) }}
+    <section class="mt-8 grid w-full gap-4 {{ $colsClass }}">
+      {{ range (.Paginate $pages $cardsPerPage).Pages }}
+        {{ partial "image-grid-card.html" . }}
+      {{ end }}
+    </section>
+    {{ partial "pagination.html" . }}
+  {{ else }}
+    <section class="mt-10 prose dark:prose-invert">
+      <p class="py-8 border-t">
+        <em>{{ i18n "list.no_articles" | emojify }}</em>
+      </p>
+    </section>
+  {{ end }}
+{{ end }}
